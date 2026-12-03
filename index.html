@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio TKJ — DESWITA NURANI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #060913;
+      --bg-card: rgba(13, 20, 38, 0.78);
+      --border-glass: rgba(0, 245, 255, 0.22);
+      --neon-cyan: #00f5ff;
+      --neon-purple: #b026ff;
+      --neon-pink: #ff2a85;
+      --neon-green: #00ff9d;
+      --text-main: #f0f6ff;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* Animated Network Grid Background */
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(to right, rgba(0, 245, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(176, 38, 255, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: gridMove 18s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(48px, 48px); }
+    }
+
+    .ambient-glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(130px);
+      z-index: -1;
+      opacity: 0.35;
+      pointer-events: none;
+      animation: floatBlob 9s ease-in-out infinite alternate;
+    }
+
+    .glow-1 {
+      top: -100px;
+      left: -100px;
+      background: var(--neon-cyan);
+    }
+
+    .glow-2 {
+      bottom: -120px;
+      right: -100px;
+      background: var(--neon-purple);
+      animation-delay: -4s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, 35px) scale(1.15); }
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 9, 19, 0.75);
+      border-bottom: 1px solid rgba(0, 245, 255, 0.14);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 1.5px;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 12px rgba(0, 245, 255, 0.65);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--neon-pink);
+      text-shadow: 0 0 12px rgba(255, 42, 133, 0.65);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--neon-cyan);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+      transition: width 0.3s ease;
+      box-shadow: 0 0 8px var(--neon-cyan);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+      padding: 2.5rem 0 4rem;
+    }
+
+    .badge-tkj {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: var(--neon-green);
+      background: rgba(0, 255, 157, 0.09);
+      border: 1px solid rgba(0, 255, 157, 0.35);
+      box-shadow: 0 0 18px rgba(0, 255, 157, 0.15);
+      margin-bottom: 1.1rem;
+    }
+
+    .dot-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.5; }
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      line-height: 1.18;
+      margin-bottom: 0.8rem;
+      background: linear-gradient(90deg, #ffffff 10%, var(--neon-cyan) 55%, var(--neon-purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(0, 245, 255, 0.2));
+    }
+
+    .typing-wrap {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--neon-cyan);
+      min-height: 1.8rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      color: var(--neon-pink);
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 580px;
+      margin-bottom: 1.8rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.45rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.28s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      color: #050811;
+      box-shadow: 0 0 22px rgba(0, 245, 255, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 32px rgba(0, 245, 255, 0.75), 0 0 20px rgba(176, 38, 255, 0.5);
+    }
+
+    .btn-outline {
+      color: var(--neon-cyan);
+      background: rgba(0, 245, 255, 0.06);
+      border: 1px solid rgba(0, 245, 255, 0.45);
+    }
+
+    .btn-outline:hover {
+      background: rgba(0, 245, 255, 0.15);
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+    }
+
+    /* Neon Photo Frame */
+    .photo-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .photo-ring {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      border-radius: 28px;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink), var(--neon-cyan));
+      background-size: 300% 300%;
+      animation: borderFlow 5s ease infinite, levitate 4.5s ease-in-out infinite;
+      box-shadow: 0 0 35px rgba(0, 245, 255, 0.38), 0 0 60px rgba(176, 38, 255, 0.25);
+    }
+
+    @keyframes borderFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes levitate {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .photo-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0a1122;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+      box-shadow: 0 0 12px var(--neon-cyan);
+      animation: scan 3.5s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scan {
+      0% { top: -5%; opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { top: 105%; opacity: 0; }
+    }
+
+    /* Section Headers */
+    section {
+      margin-top: 3.5rem;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.55rem;
+      margin-bottom: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: #ffffff;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 10px;
+      height: 24px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--neon-cyan), var(--neon-pink));
+      box-shadow: 0 0 14px var(--neon-cyan);
+    }
+
+    /* Glass Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 1.5rem;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 10px 28px rgba(0, 245, 255, 0.16);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.55rem;
+      color: var(--neon-cyan);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Skill Bars */
+    .skill-item {
+      margin-bottom: 1.15rem;
+    }
+
+    .skill-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    .skill-top span:last-child {
+      color: var(--neon-green);
+    }
+
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+      box-shadow: 0 0 14px rgba(0, 245, 255, 0.55);
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Project Tags */
+    .tag {
+      display: inline-block;
+      margin-top: 0.9rem;
+      margin-right: 0.4rem;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.76rem;
+      border-radius: 8px;
+      color: var(--neon-purple);
+      background: rgba(176, 38, 255, 0.14);
+      border: 1px solid rgba(176, 38, 255, 0.35);
+    }
+
+    /* Contact & Socials */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1.5rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(0, 245, 255, 0.14);
+      margin-bottom: 0.9rem;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--neon-cyan);
+    }
+
+    .contact-value {
+      color: var(--text-main);
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    .sosmed-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .sosmed-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.95rem 1.1rem;
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text-main);
+      background: rgba(13, 20, 38, 0.9);
+      border: 1px solid rgba(176, 38, 255, 0.32);
+      transition: all 0.28s ease;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .sosmed-link:hover {
+      border-color: var(--neon-pink);
+      transform: translateY(-4px);
+      box-shadow: 0 0 22px rgba(255, 42, 133, 0.32);
+      color: var(--neon-cyan);
+    }
+
+    .sosmed-link span.arrow {
+      color: var(--neon-pink);
+      font-size: 1.1rem;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(0, 245, 255, 0.12);
+    }
+
+    footer span {
+      color: var(--neon-cyan);
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        text-align: center;
+        padding-top: 1.5rem;
+      }
+
+      .hero p {
+        margin-inline: auto;
+      }
+
+      .cta-group {
+        justify-content: center;
+      }
+
+      .photo-box {
+        order: -1;
+      }
+
+      .photo-ring {
+        width: 245px;
+        height: 245px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cyber-grid"></div>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">TKJ<span>.NEON</span></a>
+      <nav>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#proyek">Proyek TKJ</a>
+        <a href="#kontak">Kontak & Sosmed</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="badge-tkj">
+          <span class="dot-pulse"></span>
+          JURUSAN TEKNIK KOMPUTER & JARINGAN (TKJ)
+        </div>
+        <h1>DESWITA NURANI</h1>
+        <div class="typing-wrap">
+          <span id="typing-text"></span><span class="cursor">|</span>
+        </div>
+        <p>
+          Siswa/lulusan jurusan Teknik Komputer dan Jaringan yang antusias di bidang administrasi jaringan komputer, konfigurasi perangkat Mikrotik & Cisco, perakitan PC, serta pemeliharaan sistem jaringan yang stabil dan aman.
+        </p>
+        <div class="cta-group">
+          <a href="#kontak" class="btn btn-primary">Hubungi Saya</a>
+          <a href="#proyek" class="btn btn-outline">Lihat Proyek TKJ</a>
+        </div>
+      </div>
+
+      <div class="photo-box">
+        <div class="photo-ring">
+          <div class="photo-frame">
+            <!-- Ganti SVG berikut dengan <img src="foto-deswita.jpg" alt="DESWITA NURANI"> jika ingin memakai foto pribadi -->
+            <svg class="avatar-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0b152b"/>
+                  <stop offset="100%" stop-color="#1b0d33"/>
+                </linearGradient>
+                <linearGradient id="neonGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#00f5ff"/>
+                  <stop offset="100%" stop-color="#ff2a85"/>
+                </linearGradient>
+              </defs>
+              <rect width="300" height="300" fill="url(#bgGrad)"/>
+              <circle cx="150" cy="112" r="46" fill="#172544" stroke="#00f5ff" stroke-width="3"/>
+              <path d="M106 105 C108 62, 192 62, 194 105 C196 86, 178 72, 150 72 C122 72, 104 86, 106 105 Z" fill="#ff2a85"/>
+              <circle cx="134" cy="112" r="4" fill="#00f5ff"/>
+              <circle cx="166" cy="112" r="4" fill="#00f5ff"/>
+              <path d="M138 130 Q150 140 162 130" stroke="#00f5ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M72 265 C78 198, 222 198, 228 265 Z" fill="#13203d" stroke="url(#neonGrad)" stroke-width="3"/>
+              <text x="150" y="286" text-anchor="middle" fill="#00f5ff" font-family="Orbitron, sans-serif" font-size="12" letter-spacing="2">DESWITA NURANI</text>
+            </svg>
+            <div class="scan-line"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keahlian TKJ -->
+    <section id="keahlian" class="reveal">
+      <h2 class="section-title">Keahlian TKJ</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Jaringan & Routing</h3>
+          <div class="skill-item">
+            <div class="skill-top"><span>MikroTik RouterOS</span><span>90%</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>IP Addressing & Subnetting</span><span>92%</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="92%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>VLAN, DHCP & Firewall</span><span>88%</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="88%"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Hardware & Infrastruktur</h3>
+          <div class="skill-item">
+            <div class="skill-top"><span>Perakitan & Troubleshooting PC</span><span>94%</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="94%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>Crimping Kabel UTP & Fiber</span><span>90%</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>Instalasi OS & Server</span><span>86%</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="86%"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Simulasi & Monitoring</h3>
+          <div class="skill-item">
+            <div class="skill-top"><span>Cisco Packet Tracer</span><span>87%</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="87%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>Manajemen Bandwidth & Hotspot</span><span>89%</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="89%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>Dokumentasi & Konten Tech</span><span>91%</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="91%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyek TKJ -->
+    <section id="proyek" class="reveal">
+      <h2 class="section-title">Proyek & Praktik TKJ</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Topologi Jaringan Kantor & Lab</h3>
+          <p>Perancangan dan simulasi jaringan lokal tersegmentasi dengan pembagian VLAN, DHCP server otomatis, serta aturan firewall dasar untuk keamanan jaringan.</p>
+          <span class="tag">MikroTik</span>
+          <span class="tag">VLAN</span>
+          <span class="tag">Cisco</span>
+        </div>
+
+        <div class="card">
+          <h3>Hotspot Voucher & Bandwidth Limiter</h3>
+          <p>Konfigurasi jaringan Wi-Fi hotspot dengan manajemen bandwidth (Simple Queue / PCQ) agar koneksi internet tetap adil dan stabil bagi banyak pengguna.</p>
+          <span class="tag">Hotspot</span>
+          <span class="tag">QoS</span>
+          <span class="tag">Networking</span>
+        </div>
+
+        <div class="card">
+          <h3>Perakitan PC & Instalasi Sistem</h3>
+          <p>Perakitan komponen hardware komputer, pengujian POST/BIOS, instalasi sistem operasi beserta driver, serta perawatan rutin perangkat keras dan jaringan.</p>
+          <span class="tag">Hardware</span>
+          <span class="tag">OS Setup</span>
+          <span class="tag">Troubleshooting</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak & Sosial Media -->
+    <section id="kontak" class="reveal">
+      <h2 class="section-title">Kontak & Media Sosial</h2>
+      <div class="contact-grid">
+        <div class="card">
+          <h3>Informasi Kontak</h3>
+          <div class="contact-info-item">
+            <span class="contact-label">Nama Lengkap</span>
+            <span class="contact-value">DESWITA NURANI</span>
+          </div>
+          <div class="contact-info-item">
+            <span class="contact-label">No. HP / WhatsApp</span>
+            <a href="tel:081382933454" class="contact-value" style="text-decoration:none;">081382933454</a>
+          </div>
+          <div class="contact-info-item" style="margin-bottom:0;">
+            <span class="contact-label">Email</span>
+            <a href="mailto:maharanideswita292@gmail.com" class="contact-value" style="text-decoration:none;">maharanideswita292@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Akun Media Sosial</h3>
+          <p style="margin-bottom:1rem;">Kunjungi profil media sosial saya untuk melihat aktivitas, konten, dan pembaruan terbaru:</p>
+          <div class="sosmed-list">
+            <a href="https://www.tiktok.com/@rany_nurani" target="_blank" rel="noopener noreferrer" class="sosmed-link">
+              <span>TikTok (@rany_nurani)</span>
+              <span class="arrow">↗</span>
+            </a>
+            <a href="https://www.instagram.com/_raninurani_?igsh=cTVmazc1Y3R0ZWV2&utm_source=qri" target="_blank" rel="noopener noreferrer" class="sosmed-link">
+              <span>Instagram (@_raninurani_)</span>
+              <span class="arrow">↗</span>
+            </a>
+            <a href="https://www.youtube.com/@deswitamaharani-q7r1t" target="_blank" rel="noopener noreferrer" class="sosmed-link">
+              <span>YouTube (@deswitamaharani)</span>
+              <span class="arrow">↗</span>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61552594211529&mibextid=wwXIfr&mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="sosmed-link">
+              <span>Facebook (Deswita Nurani)</span>
+              <span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 <span>DESWITA NURANI</span> — Portofolio Teknik Komputer & Jaringan (TKJ)</p>
+  </footer>
+
+  <script>
+    // Typing Effect
+    const roles = [
+      "Network Enthusiast & TKJ Specialist",
+      "MikroTik & Routing Configuration",
+      "PC Assembly, Troubleshooting & Server Setup"
+    ];
+    const typingEl = document.getElementById("typing-text");
+    let roleIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+
+    function typeLoop() {
+      const current = roles[roleIdx];
+      if (!deleting) {
+        typingEl.textContent = current.slice(0, ++charIdx);
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1600);
+          return;
+        }
+      } else {
+        typingEl.textContent = current.slice(0, --charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(typeLoop, deleting ? 45 : 75);
+    }
+    typeLoop();
+
+    // Scroll Reveal & Skill Bar Animation
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            entry.target.querySelectorAll(".progress-fill").forEach((bar) => {
+              bar.style.width = bar.dataset.width;
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    reveals.forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
